@@ -5687,7 +5687,7 @@ const Dashboard = (() => {
   const AGENT_API = window.MP_AGENT_BASE + '/api/chat';
   const HEALTH_API = window.MP_AGENT_BASE + '/api/health';
   const AI_TAG = 'AI 选题';
-  let agentOnline = false, aiLoading = false, syncing = false, scripting = null, lastAiProject = undefined;
+  let agentOnline = false, aiLoading = false, syncing = false, scripting = null, lastAiProject = undefined, probeTimer = null;
   const SYNC_API = window.MP_AGENT_BASE + '/api/kb/sync';
   const SEED = [
     {id:'t1', col:'idea', title:'12 月 22 日 KPL 开售日历：跨年观赛怎么抢第一波？', meta:'节点借势 · KPL 官微 12/21 公布', tags:[{t:'节点借势',pk:true},{t:'KPL',pk:false}], date:'2026-12-21'},
@@ -5829,6 +5829,7 @@ const Dashboard = (() => {
     if(!silent && typeof toast==='function') toast(added?('Agent 已生成 '+added+' 条新选题'):'选题已是最新');
   }
   async function probeAgent(){
+    clearTimeout(probeTimer);
     try{
       const ctrl=new AbortController();
       const timer=setTimeout(()=>ctrl.abort(), 2500);
@@ -5838,6 +5839,7 @@ const Dashboard = (() => {
     }catch(e){ agentOnline=false; }
     renderWorkflow();
     if(agentOnline) refreshIdeas(true);
+    else probeTimer=setTimeout(probeAgent, 6000); // 服务重启/短暂断连后自动恢复
   }
   const NEWS_CAT = {schedule:'赛程安排', format_change:'赛制更迭', news:'赛事动态'};
   const NEWS_VER = {official:'官方', authoritative_media:'权威媒体', community:'待核验'};
@@ -5951,7 +5953,7 @@ const Dashboard = (() => {
             </div></div>`;
         }).join('')}
         ${c.id==='idea'?`<button class="wf-ai" id="wf-ai" ${aiLoading?'disabled':''}>${aiLoading?'✦ 生成中…':'✦ 生成传播选题'}</button><button class="wf-add" id="wf-add">＋ 新建选题</button><button class="wf-sync" id="wf-sync" ${syncing?'disabled':''}>${syncing?'↻ 联网同步中…':'↻ 联网同步最新赛事动态'}</button>`:''}
-        ${!agentOnline?`<div class="wm" style="text-align:center;line-height:1.6">Agent 服务未连接 · 双击 <b>start-agent.command</b> 或运行 <b>node matchpilot-agent/server.js</b>，再打开 <b>http://127.0.0.1:8788/</b></div>`:''}
+        ${!agentOnline?`<div class="wm" style="text-align:center;line-height:1.6">Agent 服务未连接 · 双击 <b>start-agent.command</b> 或运行 <b>node matchpilot-agent/server.js</b>，再打开 <b>http://127.0.0.1:8788/</b><br><button class="wf-sync" id="wf-retry" style="margin-top:6px">↻ 重试连接</button></div>`:''}
       </div>`;
     }).join('');
     board.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{
@@ -5985,6 +5987,8 @@ const Dashboard = (() => {
     });
     const syncBtn=$('#wf-sync');
     if(syncBtn) syncBtn.addEventListener('click',syncNews);
+    const retryBtn=$('#wf-retry');
+    if(retryBtn) retryBtn.addEventListener('click',()=>probeAgent());
   }
   const SCRIPT_API=window.MP_AGENT_BASE + '/api/script';
   async function writeScript(id){
