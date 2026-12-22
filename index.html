@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>RoundCut Agent · 对话式赛事剪辑搭子</title>
+<title>MatchPilot｜AI 体育内容 Agent</title>
+<meta name="description" content="MatchPilot｜AI 体育内容 Agent：赛事知识库、传播选题、分镜脚本与 RoundCut 集锦剪辑工作台" />
+<meta property="og:title" content="MatchPilot｜AI 体育内容 Agent" />
+<meta property="og:description" content="赛事知识库 → 传播选题 → 分镜脚本 → 集锦剪辑导出" />
 <style>
   /* ============== Design Tokens ============== */
   /* ===== 米白极简色板 =====
@@ -5668,9 +5671,9 @@ document.addEventListener('click', (e) => {
 $('#btn-grid-close').onclick = toggleGridView;
 
 /* ============================================================
-   ==================== RoundCut Agent =========================
+   ==================== MatchPilot Agent =========================
    ------------------------------------------------------------
-   对话式剪辑搭子：用户用自然语言说需求，Agent 解析意图后复用
+   看板 + 悬浮助手：基于赛事知识库生成传播选题与分镜脚本，送入 RoundCut 剪辑
    现有引擎（analyzeVideo / detectRallies / exportVideo）完成
    「分析 → 自动挑精彩 → 导出」，全程不必理解那些参数面板。
    所有算法与状态仍与工作台 Shared，Agent 只是另一层交互入口。
