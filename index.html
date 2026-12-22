@@ -326,6 +326,23 @@
   .script-btn:hover .cmd{color:var(--accent)}
   .script-btn:active{transform:translateY(0) rotate(0) scale(.96)}
 
+  /* 顶栏「← 返回 MatchPilot」：与 logo / 快捷键同一套花体签名风格。
+     系统花体无中文字形，箭头和「返回」回退到正文字体并显式给实心色
+     （父级是渐变裁剪文字，继承会透明看不见），英文 MatchPilot 走花体渐变。 */
+  .back-script-btn{font-size:21px;padding:4px 10px 6px}
+  .back-script-btn .back-arrow,
+  .back-script-btn .back-cn{
+    font-family:var(--font-ui);
+    font-weight:600;
+    color:var(--text-3);
+    vertical-align:2px;
+    transition:color .18s ease;
+  }
+  .back-script-btn .back-arrow{font-size:15px;margin-right:5px}
+  .back-script-btn .back-cn{font-size:13px;margin-right:5px}
+  .back-script-btn:hover .back-arrow,
+  .back-script-btn:hover .back-cn{color:var(--accent)}
+
   /* ---- 真实球种：跟随运动类型切换（网球 / 羽毛球 / 乒乓球）----
      球型由内联 SVG 提供，所以这里去掉 CSS 渐变底，只保留落影，
      让球看起来是"浮"在界面上的实物，而不是一个色块按钮。 */
@@ -1737,7 +1754,7 @@
     </span>
     <div class="spacer"></div>
     <span class="save-status" id="save-status" style="display:none"></span>
-    <button class="btn btn-ghost" id="btn-back-dashboard" style="display:none">← 返回 MatchPilot</button>
+    <button class="script-btn back-script-btn" id="btn-back-dashboard" style="display:none" title="返回 MatchPilot 看板"><span class="back-arrow">←</span><span class="back-cn">返回</span>MatchPilot</button>
     <button class="btn btn-ghost" id="btn-restart" style="display:none">重新开始</button>
     <button class="btn btn-ghost script-btn tip-right" id="btn-help"
             data-tip="查看快捷键 · 也可以按 ? 键"><span class="cmd">⌘</span>shortcuts</button>
