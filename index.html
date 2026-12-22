@@ -5681,14 +5681,20 @@ $('#btn-grid-close').onclick = toggleGridView;
    ============================================================ */
 const Dashboard = (() => {
   const TASK_KEY = 'mp_workflow_tasks_v3';
-  // 默认连本机 Agent；线上 Pages 可通过 ?api=https://<云端服务> 或 localStorage.mp_agent_api 指定后端
+  // 本机默认连 127.0.0.1:8788；GitHub Pages 默认连云端 Agent（无需本机开服务）。
+  // 仍可用 ?api= 或 localStorage.mp_agent_api 覆盖。
+  const MP_CLOUD_API='https://matchpilot-agent.app.workbuddy.host';
+  const MP_CLOUD_CODE='OJ7XU6ZBZA';
+  const MP_IS_PAGES=location.hostname==='cookiekookiekk.github.io';
   window.MP_AGENT_BASE = (new URLSearchParams(location.search).get('api')
-    || localStorage.getItem('mp_agent_api') || 'http://127.0.0.1:8788').replace(/\/+$/,'');
-  const AGENT_API = window.MP_AGENT_BASE + '/api/chat';
-  const HEALTH_API = window.MP_AGENT_BASE + '/api/health';
+    || localStorage.getItem('mp_agent_api')
+    || (MP_IS_PAGES ? MP_CLOUD_API : 'http://127.0.0.1:8788')).replace(/\/+$/,'');
+  window.MP_AGENT_QUERY = (MP_IS_PAGES && window.MP_AGENT_BASE === MP_CLOUD_API) ? '?sharecode='+MP_CLOUD_CODE : '';
+  const AGENT_API = window.MP_AGENT_BASE + '/api/chat' + window.MP_AGENT_QUERY;
+  const HEALTH_API = window.MP_AGENT_BASE + '/api/health' + window.MP_AGENT_QUERY;
   const AI_TAG = 'AI 选题';
   let agentOnline = false, aiLoading = false, syncing = false, scripting = null, lastAiProject = undefined, probeTimer = null;
-  const SYNC_API = window.MP_AGENT_BASE + '/api/kb/sync';
+  const SYNC_API = window.MP_AGENT_BASE + '/api/kb/sync' + window.MP_AGENT_QUERY;
   const SEED = [
     {id:'t1', col:'idea', title:'12 月 22 日 KPL 开售日历：跨年观赛怎么抢第一波？', meta:'节点借势 · KPL 官微 12/21 公布', tags:[{t:'节点借势',pk:true},{t:'KPL',pk:false}], date:'2026-12-21'},
     {id:'t2', col:'idea', title:'7:6 绝杀！刺激杯单挑王决赛名单出炉，Paraboy 再冲一冠', meta:'情绪高光 · PEL 官微 12/22 赛果', tags:[{t:'情绪',pk:true},{t:'PEL',pk:false}], date:'2026-12-22'},
@@ -5953,7 +5959,7 @@ const Dashboard = (() => {
             </div></div>`;
         }).join('')}
         ${c.id==='idea'?`<button class="wf-ai" id="wf-ai" ${aiLoading?'disabled':''}>${aiLoading?'✦ 生成中…':'✦ 生成传播选题'}</button><button class="wf-add" id="wf-add">＋ 新建选题</button><button class="wf-sync" id="wf-sync" ${syncing?'disabled':''}>${syncing?'↻ 联网同步中…':'↻ 联网同步最新赛事动态'}</button>`:''}
-        ${!agentOnline?`<div class="wm" style="text-align:center;line-height:1.6">Agent 服务未连接 · 双击 <b>start-agent.command</b> 或运行 <b>node matchpilot-agent/server.js</b>，再打开 <b>http://127.0.0.1:8788/</b><br><button class="wf-sync" id="wf-retry" style="margin-top:6px">↻ 重试连接</button></div>`:''}
+        ${!agentOnline?`<div class="wm" style="text-align:center;line-height:1.6">${MP_IS_PAGES?'云端 Agent 暂时未响应，请稍候或刷新页面':'Agent 服务未连接 · 双击 <b>start-agent.command</b> 或运行 <b>node matchpilot-agent/server.js</b>，再打开 <b>http://127.0.0.1:8788/</b>'}<br><button class="wf-sync" id="wf-retry" style="margin-top:6px">↻ 重试连接</button></div>`:''}
       </div>`;
     }).join('');
     board.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{
@@ -5990,7 +5996,7 @@ const Dashboard = (() => {
     const retryBtn=$('#wf-retry');
     if(retryBtn) retryBtn.addEventListener('click',()=>probeAgent());
   }
-  const SCRIPT_API=window.MP_AGENT_BASE + '/api/script';
+  const SCRIPT_API=window.MP_AGENT_BASE + '/api/script' + window.MP_AGENT_QUERY;
   async function writeScript(id){
     const t=tasks.find(x=>x.id===id); if(!t || scripting) return;
     scripting=id; renderWorkflow();
@@ -6547,7 +6553,7 @@ const Agent = (() => {
   }
 
   /* ===== DeepSeek Agent 本地桥接（Key 仅在服务端，页面不持有） ===== */
-  const AGENT_ENDPOINT = (window.MP_AGENT_BASE || 'http://127.0.0.1:8788') + '/api/chat';
+  const AGENT_ENDPOINT = (window.MP_AGENT_BASE || 'http://127.0.0.1:8788') + '/api/chat' + (window.MP_AGENT_QUERY || '');
   async function askLocalAgent(question){
     try{
       const ctrl = new AbortController();
