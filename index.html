@@ -280,7 +280,6 @@
     color:#FFFFFF;
   }
   /* logo：花体手写 "RoundCut"。字体栈见 --font-script（logo 与顶栏快捷键共用）。 */
-  .topbar-context{font-family:var(--font-serif);font-size:13px;color:var(--text-2);letter-spacing:.5px}
   .logo-script{
     font-family:var(--font-script);
     font-weight:700;
@@ -1491,15 +1490,11 @@
     flex:1;min-height:0;overflow-y:auto;width:100%;padding:8px 26px 40px;
   }
   .dash-wrap{max-width:1240px;margin:0 auto}
-  .dash-hero{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-    padding:14px 4px 20px;flex-wrap:wrap;
-  }
-  .dash-hero .ht{font-family:var(--font-script);font-size:44px;line-height:1;color:var(--text);letter-spacing:.5px}
-  .dash-hero .hs{font-family:var(--font-serif);font-size:15px;color:var(--text-2);margin-top:9px}
-  .dash-stats{display:flex;gap:10px;flex-wrap:wrap}
+  .dash-hero{padding:12px 0 18px}
+  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:720px){.dash-stats{grid-template-columns:repeat(2,1fr)}}
   .dash-stat{
-    min-width:104px;padding:14px 18px;border-radius:var(--radius-sm);
+    padding:14px 18px;border-radius:var(--radius-sm);
     background:var(--bg-1);box-shadow:var(--shadow-sm);border:1px solid transparent;
   }
   .dash-stat .n{font-family:var(--font-script);font-size:28px;line-height:1;color:var(--accent-3)}
@@ -1759,7 +1754,6 @@
     <div class="logo" id="topbar-logo">
       <span class="logo-script">MatchPilot</span>
     </div>
-    <span class="topbar-context" id="topbar-context" style="display:none">赛事内容工作台</span>
     <span class="pill" id="sport-pill" style="display:none">
       <span class="dot"></span>
       <span id="sport-pill-label">未选择</span>
@@ -1781,10 +1775,6 @@
   <main class="dashboard-page hidden" id="dashboard-page">
     <div class="dash-wrap">
       <div class="dash-hero">
-        <div>
-          <div class="ht">MatchPilot</div>
-          <div class="hs">赛事内容，一条流水线 · 从赛事知识到成片，挑你想要的</div>
-        </div>
         <div class="dash-stats">
           <div class="dash-stat"><div class="n" id="ds-entities">—</div><div class="l">赛事实体</div></div>
           <div class="dash-stat"><div class="n" id="ds-relations">—</div><div class="l">实体关系</div></div>
@@ -2756,10 +2746,6 @@ function showPage(name){
   const ag=$('#agent-page'), fab=$('#agent-fab');
   if (ag){ ag.classList.add('hidden'); ag.classList.remove('floating'); }
   if (fab) fab.classList.toggle('hidden', name !== 'dashboard');
-  // 看板页已有大花体主视觉，隐藏顶栏重复小 logo；进入剪辑页仍保留品牌标识
-  const tl = $('#topbar-logo'), tc = $('#topbar-context');
-  if (tl) tl.style.display = (name === 'dashboard') ? 'none' : '';
-  if (tc) tc.style.display = (name === 'dashboard') ? '' : 'none';
   if (name === 'dashboard' && typeof Dashboard !== 'undefined') Dashboard.render();
   if (name === 'upload') renderBridge();
   // 浏览页锁住整页滚动，让左栏固定、右栏独立滚动
