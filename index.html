@@ -280,6 +280,7 @@
     color:#FFFFFF;
   }
   /* logo：花体手写 "RoundCut"。字体栈见 --font-script（logo 与顶栏快捷键共用）。 */
+  .topbar-context{font-family:var(--font-serif);font-size:13px;color:var(--text-2);letter-spacing:.5px}
   .logo-script{
     font-family:var(--font-script);
     font-weight:700;
@@ -1492,17 +1493,17 @@
   .dash-wrap{max-width:1240px;margin:0 auto}
   .dash-hero{
     display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-    padding:22px 4px 18px;flex-wrap:wrap;
+    padding:14px 4px 20px;flex-wrap:wrap;
   }
-  .dash-hero .ht{font-family:var(--font-script);font-size:40px;line-height:1;color:var(--text);letter-spacing:.5px}
-  .dash-hero .hs{font-family:var(--font-serif);font-size:14px;color:var(--text-2);margin-top:8px}
+  .dash-hero .ht{font-family:var(--font-script);font-size:44px;line-height:1;color:var(--text);letter-spacing:.5px}
+  .dash-hero .hs{font-family:var(--font-serif);font-size:15px;color:var(--text-2);margin-top:9px}
   .dash-stats{display:flex;gap:10px;flex-wrap:wrap}
   .dash-stat{
-    min-width:96px;padding:12px 16px;border-radius:var(--radius-sm);
+    min-width:104px;padding:14px 18px;border-radius:var(--radius-sm);
     background:var(--bg-1);box-shadow:var(--shadow-sm);border:1px solid transparent;
   }
-  .dash-stat .n{font-family:var(--font-script);font-size:26px;line-height:1;color:var(--accent-3)}
-  .dash-stat .l{font-size:11px;color:var(--text-3);margin-top:5px}
+  .dash-stat .n{font-family:var(--font-script);font-size:28px;line-height:1;color:var(--accent-3)}
+  .dash-stat .l{font-size:12px;color:var(--text-2);margin-top:6px}
   .dash-stat.pink .n{color:var(--drop)}
   .dash-grid{display:grid;grid-template-columns:minmax(248px,0.36fr) minmax(0,1fr);gap:18px;margin-top:4px;align-items:stretch}
   @media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
@@ -1512,7 +1513,7 @@
   }
   .dash-card h3{margin:0 0 4px;font-size:15px;color:var(--text);display:flex;align-items:center;gap:8px}
   .dash-card h3 .dotc{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-  .dash-card .sub{font-size:11.5px;color:var(--text-3);margin-bottom:14px}
+  .dash-card .sub{font-size:12.5px;color:var(--text-2);margin-bottom:16px}
   /* 赛事中心：单列可滑动 */
   .dash-card.center-card{display:flex;flex-direction:column;height:620px}
   .dash-card.insight-card{display:flex;flex-direction:column;height:620px;min-height:420px}
@@ -1537,9 +1538,9 @@
   .proj-tile.active{background:linear-gradient(135deg,rgba(74,144,217,.16),rgba(127,182,232,.08));box-shadow:inset 0 0 0 1px var(--accent)}
   .proj-tile .pn{font-size:13.5px;color:var(--text);font-weight:600;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
   .proj-tile .pn .ball{width:18px;height:18px;flex-shrink:0}
-  .proj-tile .pm{font-size:10.5px;color:var(--text-3);margin-top:3px}
+  .proj-tile .pm{font-size:11.5px;color:var(--text-2);margin-top:3px}
   .proj-tile .pbadge{
-    font-size:10px;padding:3px 8px;border-radius:999px;flex-shrink:0;
+    font-size:11px;padding:4px 9px;border-radius:999px;flex-shrink:0;
     background:rgba(217,95,124,.11);color:var(--drop);font-weight:600;
   }
   .proj-tile .pbadge.zero{background:var(--bg-1);color:var(--text-3)}
@@ -1548,9 +1549,13 @@
   .insight-scroll::-webkit-scrollbar{width:5px}
   .insight-scroll::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px}
   .insight-empty{font-size:12.5px;color:var(--text-3);line-height:1.7;padding:16px 0;text-align:center}
+  .insight-welcome .iw-lead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .insight-welcome .iw-lead b{font-size:13.5px;color:var(--text)}
+  .insight-welcome .iw-lead span{font-size:12px;color:var(--text-2)}
+  .insight-welcome .nproj{font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(74,144,217,.10);color:var(--accent-3)}
   .insight-kbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .insight-kbar .kb-pill{
-    font-size:11px;padding:5px 11px;border-radius:999px;background:var(--bg-3);color:var(--text-2);
+    font-size:12px;padding:6px 12px;border-radius:999px;background:var(--bg-3);color:var(--text-2);
     display:inline-flex;align-items:center;gap:5px;
   }
   .insight-kbar .kb-pill b{color:var(--accent-3);font-family:var(--font-script);font-size:14px}
@@ -1572,7 +1577,7 @@
   .news-item .ncat.news{background:rgba(74,144,217,.08);color:var(--text-2)}
   .news-item .nver{font-size:10px;color:var(--text-3)}
   .news-item .ntitle{font-size:13px;color:var(--text);font-weight:600;line-height:1.45}
-  .news-item .nsum{font-size:11.5px;color:var(--text-2);line-height:1.65;margin-top:6px}
+  .news-item .nsum{font-size:12.5px;color:var(--text-2);line-height:1.65;margin-top:6px}
   .news-item .nfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
   .news-item .nsrc{font-size:10.5px;color:var(--text-3)}
   .news-item .nsrc a{color:var(--accent-3);text-decoration:none}
@@ -1602,16 +1607,23 @@
     background:var(--bg-3);border-radius:var(--radius-sm);padding:12px;min-height:180px;
   }
   .wf-col .wf-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 2px}
-  .wf-col .wf-hd b{font-size:12.5px;color:var(--text)}
-  .wf-col .wf-hd .cnt{font-size:11px;color:var(--text-3);background:var(--bg-1);padding:2px 8px;border-radius:999px}
+  .wf-col .wf-hd b{font-size:13.5px;color:var(--text)}
+  .wf-col .wf-hd .cnt{font-size:11.5px;color:var(--text-2);background:var(--bg-1);padding:3px 9px;border-radius:999px}
   .wf-col .wf-hd .cdot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px}
+  .wf-empty{
+    display:flex;gap:12px;align-items:flex-start;padding:16px 14px;border-radius:12px;
+    background:var(--bg-1);border:1px dashed var(--line-2);margin-bottom:9px;
+  }
+  .wf-empty .we-step{font-family:var(--font-script);font-size:22px;line-height:1;color:var(--accent-3)}
+  .wf-empty .we-body b{display:block;font-size:12.5px;color:var(--text);margin-bottom:4px}
+  .wf-empty .we-body span{display:block;font-size:11.5px;color:var(--text-2);line-height:1.6}
   .wf-card{
-    background:var(--bg-1);border-radius:12px;padding:12px 13px;margin-bottom:9px;
+    background:var(--bg-1);border-radius:12px;padding:13px 14px;margin-bottom:9px;
     box-shadow:var(--shadow-sm);border:1px solid transparent;transition:all .16s var(--ease-bounce);
   }
   .wf-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(28,58,82,.12)}
-  .wf-card .wt{font-size:13px;color:var(--text);font-weight:600;line-height:1.4}
-  .wf-card .wm{font-size:10.5px;color:var(--text-3);margin-top:6px}
+  .wf-card .wt{font-size:13.5px;color:var(--text);font-weight:600;line-height:1.45}
+  .wf-card .wm{font-size:11.5px;color:var(--text-2);margin-top:6px}
   .wf-card .wtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
   .wf-card .wtag{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(74,144,217,.10);color:var(--accent-3)}
   .wf-card .wtag.pk{background:rgba(217,95,124,.10);color:var(--drop)}
@@ -1744,9 +1756,10 @@
 <div class="app" id="app">
   <!-- Topbar -->
   <header class="topbar">
-    <div class="logo">
+    <div class="logo" id="topbar-logo">
       <span class="logo-script">MatchPilot</span>
     </div>
+    <span class="topbar-context" id="topbar-context" style="display:none">赛事内容工作台</span>
     <span class="pill" id="sport-pill" style="display:none">
       <span class="dot"></span>
       <span id="sport-pill-label">未选择</span>
@@ -2743,6 +2756,10 @@ function showPage(name){
   const ag=$('#agent-page'), fab=$('#agent-fab');
   if (ag){ ag.classList.add('hidden'); ag.classList.remove('floating'); }
   if (fab) fab.classList.toggle('hidden', name !== 'dashboard');
+  // 看板页已有大花体主视觉，隐藏顶栏重复小 logo；进入剪辑页仍保留品牌标识
+  const tl = $('#topbar-logo'), tc = $('#topbar-context');
+  if (tl) tl.style.display = (name === 'dashboard') ? 'none' : '';
+  if (tc) tc.style.display = (name === 'dashboard') ? '' : 'none';
   if (name === 'dashboard' && typeof Dashboard !== 'undefined') Dashboard.render();
   if (name === 'upload') renderBridge();
   // 浏览页锁住整页滚动，让左栏固定、右栏独立滚动
@@ -5705,6 +5722,7 @@ const Dashboard = (() => {
     {id:'t4', col:'idea', title:'阿森纳 3–2 曼联：时隔 90 年，红魔又垫底过圣诞', meta:'反差话题 · 英超第 16 轮 12/22', tags:[{t:'反差',pk:true},{t:'英超',pk:false}], date:'2026-12-22'}
   ];
   let selectedProject = null;
+  let expandedIdea = false;
   let tasks = loadTasks();
 
   function loadTasks(){
@@ -5854,7 +5872,28 @@ const Dashboard = (() => {
   const NEWS_VER = {official:'官方', authoritative_media:'权威媒体', community:'待核验'};
   function renderInsight(pid){
     const sub=$('#insight-sub'), body=$('#insight-body');
-    if(!pid){ sub.textContent='点击左侧项目，展开近期赛事动态、赛制更迭与关联知识'; body.innerHTML='<div class="insight-empty">← 先选一个项目</div>'; return; }
+    if(!pid){
+      sub.textContent='全库最新赛事动态 · 点击左侧项目查看赛程、赛制与关联知识';
+      const latest=(window.MPKB.eventNews?window.MPKB.eventNews():[]).slice(0,3);
+      body.innerHTML='<div class="insight-welcome"><div class="iw-lead"><b>近期赛事动态</b><span>来源可追溯 · 点击左侧任一项目展开完整知识速览</span></div>'+
+        latest.map(n=>{
+          const src=n.source||{}, ask=encodeURIComponent('关于「'+n.title+'」，请说明赛程/赛制要点与可传播的切入角度');
+          return `<div class="news-item">
+            <div class="nh"><span class="nproj">${escapeHtml(window.MPKB.projectName(n.project_id)||n.project_id)}</span>
+              <span class="ndate">${escapeHtml(n.published_at||'')}</span>
+              <span class="ncat ${escapeHtml(n.category||'')}">${NEWS_CAT[n.category]||n.category}</span>
+              <span class="nver">${NEWS_VER[n.verification]||n.verification||''}</span></div>
+            <div class="ntitle">${escapeHtml(n.title)}</div>
+            <div class="nsum">${escapeHtml(n.summary)}</div>
+            <div class="nfoot"><span class="nsrc">${escapeHtml(src.publisher||'')}${src.url?` · <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">原文</a>`:''}</span>
+              <button class="nask" data-ask="${ask}">问助手 →</button></div>
+          </div>`;
+        }).join('')+'</div>';
+      body.querySelectorAll('[data-ask]').forEach(b=>{
+        b.addEventListener('click',()=>{ if(window.MPAsk) window.MPAsk(decodeURIComponent(b.dataset.ask)); });
+      });
+      return;
+    }
     const d=window.MPKB.projectDetail(pid);
     const label=d.participantLabel, pname=window.MPKB.projectName(pid);
     sub.textContent = pname + ' · 赛程动态与知识关联';
@@ -5925,11 +5964,19 @@ const Dashboard = (() => {
   function renderWorkflow(){
     const board=$('#wf-board'); if(!board) return;
     const SUB={idea:'选题 → 脚本 → 剪辑',script:'生成分镜，并判定能否用赛事集锦剪出',cut:'仅可剪辑脚本进入 RoundCut'};
+    const EMPTY_GUIDE={
+      script:{step:'02',title:'等待选题进入脚本台',desc:'在选题池点「✦ 写脚本」，将基于赛事知识库生成分镜，并判断能否用现有集锦剪出'},
+      cut:{step:'03',title:'等待可剪辑脚本送入',desc:'生成脚本后点「送入 RoundCut」，素材在 RoundCut 上传，自动识别已有剪辑点并导出 2 分钟内成片'}
+    };
     board.innerHTML = COLS.map((c,ci)=>{
-      const list=tasks.filter(t=>t.col===c.id);
+      const all=tasks.filter(t=>t.col===c.id);
+      const list=(c.id==='idea' && !expandedIdea) ? all.slice(0,3) : all;
+      const empty = !all.length && EMPTY_GUIDE[c.id]
+        ? `<div class="wf-empty"><div class="we-step">${EMPTY_GUIDE[c.id].step}</div><div class="we-body"><b>${EMPTY_GUIDE[c.id].title}</b><span>${EMPTY_GUIDE[c.id].desc}</span></div></div>` : '';
       return `<div class="wf-col">
-        <div class="wf-hd"><b><span class="cdot" style="background:${c.color}"></span>${c.name}${c.id==='idea'?`<span class="wf-live ${agentOnline?'on':''}" title="${agentOnline?'已连接本地 Agent 服务':'未连接：双击 start-agent.command，或运行 node matchpilot-agent/server.js 后访问 http://127.0.0.1:8788/'}"><span class="dot"></span>${agentOnline?'Agent 在线':'离线'}</span>`:''}</b><span class="cnt">${list.length}</span></div>
+        <div class="wf-hd"><b><span class="cdot" style="background:${c.color}"></span>${c.name}${c.id==='idea'?`<span class="wf-live ${agentOnline?'on':''}" title="${agentOnline?'已连接 Agent 服务':'未连接：双击 start-agent.command，或运行 node matchpilot-agent/server.js 后访问 http://127.0.0.1:8788/'}"><span class="dot"></span>${agentOnline?'Agent 在线':'离线'}</span>`:''}</b><span class="cnt">${all.length}</span></div>
         <div class="wm" style="margin:-4px 0 10px">${SUB[c.id]}</div>
+        ${empty}
         ${list.map(t=>{
           const s=t.script;
           const base=`<div class="wt">${escapeHtml(t.title)}</div><div class="wm">${escapeHtml(t.meta||'')}</div>`+
@@ -5961,10 +6008,13 @@ const Dashboard = (() => {
               <button data-del="${t.id}" title="删除">×</button>
             </div></div>`;
         }).join('')}
-        ${c.id==='idea'?`<button class="wf-ai" id="wf-ai" ${aiLoading?'disabled':''}>${aiLoading?'✦ 生成中…':'✦ 生成传播选题'}</button><button class="wf-add" id="wf-add">＋ 新建选题</button><button class="wf-sync" id="wf-sync" ${syncing?'disabled':''}>${syncing?'↻ 联网同步中…':'↻ 联网同步最新赛事动态'}</button>`:''}
+        ${c.id==='idea'?`<button class="wf-ai" id="wf-ai" ${aiLoading?'disabled':''}>${aiLoading?'✦ 生成中…':'✦ 生成传播选题'}</button><button class="wf-add" id="wf-add">＋ 新建选题</button><button class="wf-sync" id="wf-sync" ${syncing?'disabled':''}>${syncing?'↻ 联网同步中…':'↻ 联网同步最新赛事动态'}</button>${all.length>3?`<button class="wf-add" data-expand-ideas style="margin-top:6px">${expandedIdea?'收起多余选题':'展开其余 '+(all.length-3)+' 条选题'}</button>`:''}`:''}
         ${!agentOnline?`<div class="wm" style="text-align:center;line-height:1.6">${MP_IS_PAGES?'云端 Agent 暂时未响应，请稍候或刷新页面':'Agent 服务未连接 · 双击 <b>start-agent.command</b> 或运行 <b>node matchpilot-agent/server.js</b>，再打开 <b>http://127.0.0.1:8788/</b>'}<br><button class="wf-sync" id="wf-retry" style="margin-top:6px">↻ 重试连接</button></div>`:''}
       </div>`;
     }).join('');
+    board.querySelectorAll('[data-expand-ideas]').forEach(b=>b.addEventListener('click',()=>{
+      expandedIdea=!expandedIdea; renderWorkflow();
+    }));
     board.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{
       const t=tasks.find(x=>x.id===b.dataset.move); if(!t) return;
       t.col=b.dataset.to; saveTasks(); renderWorkflow();
