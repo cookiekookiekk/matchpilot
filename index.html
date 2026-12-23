@@ -3028,31 +3028,64 @@ function setupUpload(){
   // Start
   startBtn.addEventListener('click', async () => {
     if (!state.video) return;
+    const label = startBtn.textContent;
     startBtn.disabled = true;
-    await loadVideo();
-    showPage('processing');
-    await analyzeVideo();
-    // 分析完成 → 建立 / 更新这条历史记录（同一文件用同一个 id，重分析会覆盖旧记录）
-    await beginProject();
-    showPage('browser');
-    renderBrowser();
+    try {
+      await loadVideo();
+      showPage('processing');
+      await analyzeVideo();
+      // 分析完成 → 建立 / 更新这条历史记录（同一文件用同一个 id，重分析会覆盖旧记录）
+      await beginProject();
+      showPage('browser');
+      renderBrowser();
+    } catch (e){
+      console.error('[analyze]', e);
+      showPage('upload');
+      startBtn.disabled = false;
+      startBtn.textContent = label;
+      toast('分析未成功：' + (e && e.message ? e.message : String(e))
+        + '。建议用 MP4(H.264) 文件，并在系统浏览器（Chrome/Safari）中打开本页重试。');
+    }
   });
 }
 
 /* ============== Load video metadata ============== */
 async function loadVideo(){
-  return new Promise((resolve, reject) => {
+  const probe = (url) => new Promise((resolve, reject) => {
     const v = document.createElement('video');
     v.preload = 'metadata';
-    v.src = state.video.url;
-    v.onloadedmetadata = () => {
+    let done = false;
+    const finish = (err) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (err) return reject(err);
       state.video.duration = v.duration;
       state.video.width = v.videoWidth;
       state.video.height = v.videoHeight;
       resolve();
     };
-    v.onerror = () => reject('视频加载失败');
+    const timer = setTimeout(() => finish(new Error('读取视频超时')), 15000);
+    v.onloadedmetadata = () => finish(null);
+    v.onerror = () => finish(new Error('视频加载失败'));
+    v.src = url;
   });
+  try {
+    return await probe(state.video.url);
+  } catch (e){
+    // 内嵌预览面板可能限制 blob: URL，小文件改用 data: URL 兜底
+    if (state.video.file && state.video.file.size < 80 * 1024 * 1024){
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = () => rej(new Error('读取本地文件失败'));
+        r.readAsDataURL(state.video.file);
+      });
+      state.video.url = dataUrl;
+      return await probe(dataUrl);
+    }
+    throw new Error('浏览器无法读取该视频，可能编码不受支持或预览环境受限');
+  }
 }
 
 /* ============================================================
