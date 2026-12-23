@@ -3033,14 +3033,9 @@ function setupUpload(){
     if (!state.video) return;
     const label = startBtn.textContent;
     startBtn.disabled = true;
-    startBtn.textContent = '正在读取视频…';
-    showPage('processing');
-    $('#proc-title').textContent = '正在分析比赛';
-    $('#proc-desc').textContent = '读取视频信息…';
-    $('#proc-bar').style.width = '0%';
-    $('#proc-step').textContent = '0%';
     try {
       await loadVideo();
+      showPage('processing');
       await analyzeVideo();
       // 分析完成 → 建立 / 更新这条历史记录（同一文件用同一个 id，重分析会覆盖旧记录）
       await beginProject();
@@ -3062,22 +3057,14 @@ async function loadVideo(){
   return new Promise((resolve, reject) => {
     const v = document.createElement('video');
     v.preload = 'metadata';
-    let done = false;
-    const finish = (err) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      err ? reject(err) : resolve();
-    };
-    const timer = setTimeout(() => finish(new Error('读取视频超时，浏览器可能不支持该编码格式')), 15000);
+    v.src = state.video.url;
     v.onloadedmetadata = () => {
       state.video.duration = v.duration;
       state.video.width = v.videoWidth;
       state.video.height = v.videoHeight;
-      finish(null);
+      resolve();
     };
-    v.onerror = () => finish(new Error('视频加载失败，格式不受支持或文件损坏'));
-    v.src = state.video.url;
+    v.onerror = () => reject('视频加载失败');
   });
 }
 
