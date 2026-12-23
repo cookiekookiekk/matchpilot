@@ -3,9 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta http-equiv="Pragma" content="no-cache" />
-<meta http-equiv="Expires" content="0" />
 <title>MatchPilot｜AI 体育内容 Agent</title>
 <meta name="description" content="MatchPilot｜AI 体育内容 Agent：赛事知识库、传播选题、分镜脚本与 RoundCut 集锦剪辑工作台" />
 <meta property="og:title" content="MatchPilot｜AI 体育内容 Agent" />
@@ -3031,24 +3028,14 @@ function setupUpload(){
   // Start
   startBtn.addEventListener('click', async () => {
     if (!state.video) return;
-    const label = startBtn.textContent;
     startBtn.disabled = true;
-    try {
-      await loadVideo();
-      showPage('processing');
-      await analyzeVideo();
-      // 分析完成 → 建立 / 更新这条历史记录（同一文件用同一个 id，重分析会覆盖旧记录）
-      await beginProject();
-      showPage('browser');
-      renderBrowser();
-    } catch (e){
-      console.error('[analyze]', e);
-      showPage('upload');
-      startBtn.disabled = false;
-      startBtn.textContent = label;
-      toast('分析未成功：' + (e && e.message ? e.message : String(e))
-        + '。建议用 MP4(H.264) 文件，并在系统浏览器（Chrome/Safari）中打开本页重试。');
-    }
+    await loadVideo();
+    showPage('processing');
+    await analyzeVideo();
+    // 分析完成 → 建立 / 更新这条历史记录（同一文件用同一个 id，重分析会覆盖旧记录）
+    await beginProject();
+    showPage('browser');
+    renderBrowser();
   });
 }
 
